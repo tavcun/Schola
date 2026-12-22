@@ -1,7 +1,7 @@
 {
   "versionCode": 121,
   "versionName": "1.2.1",
-  "apkUrl": "https://github.com/tavcun/Schola/releases/download/v1.2.1/Schola-1.2.1.apk",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@v1.2.1/Schola-1.2.1.apk",
   "notes": "首个公开版本：课表、考试、成绩、空教室、宿舍水电。",
   "forceUpdate": false
 }

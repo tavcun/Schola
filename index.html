@@ -195,6 +195,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')aboutModal.classList
 // 更新日志弹窗：从 GitHub Releases 拉内容映射进来，不跳转仓库
 const logModal=document.getElementById('logModal');
 let logLoaded=false;
+function cdn(url){
+  // GitHub Release 下载 -> jsDelivr 加速（文件需小于 20MB）
+  const m=url.match(/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
+  return m?`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`:url;
+}
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openLog(e){
   e.preventDefault(); logModal.classList.add('open');
@@ -211,7 +216,7 @@ function openLog(e){
         const body=esc((rel.body||'').trim()||'这个版本没有写说明。');
         return `<div class="log-item"><h3>${esc(rel.name||rel.tag_name)} <span class="date">${esc(rel.tag_name)} · ${date}</span></h3>`+
           `<div class="body">${body}</div>`+
-          (apk?`<a class="dl" href="${apk.browser_download_url}">下载这个版本</a>`:'')+`</div>`;
+          (apk?`<a class="dl" href="${cdn(apk.browser_download_url)}">下载这个版本</a>`:'')+`</div>`;
       }).join('');
     })
     .catch(()=>{logLoaded=false;list.innerHTML='<div class="log-empty">日志加载失败，检查一下网络再点开试试。</div>';});
@@ -247,7 +252,7 @@ const MANUAL = { user: "", repo: "" };
       if (rel.tag_name) document.getElementById("ver").textContent =
         `最新版本 ${rel.tag_name} · Android · 免费`;
       const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name));
-      if (apk) document.querySelector('[data-gh="latest"]').href = apk.browser_download_url;
+      if (apk) document.querySelector('[data-gh="latest"]').href = cdn(apk.browser_download_url);
     })
     .catch(() => {}); // 接口不通就用页面上写死的版本和链接
 })();

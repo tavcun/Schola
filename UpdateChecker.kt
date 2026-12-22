@@ -17,8 +17,11 @@ import java.net.URL
  */
 object UpdateChecker {
 
-    private const val VERSION_URL =
-        "https://raw.githubusercontent.com/tavcun/Schola/main/version.json"
+    // 先 jsDelivr 加速（国内快），失败再 GitHub 直连
+    private val VERSION_URLS = listOf(
+        "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/version.json",
+        "https://raw.githubusercontent.com/tavcun/Schola/main/version.json",
+    )
 
     data class UpdateInfo(
         val versionCode: Int,
@@ -29,8 +32,15 @@ object UpdateChecker {
     )
 
     /** 在后台线程调用。无更新或失败返回 null，不打扰用户。 */
-    fun check(currentVersionCode: Int): UpdateInfo? = try {
-        val conn = (URL(VERSION_URL).openConnection() as HttpURLConnection).apply {
+    fun check(currentVersionCode: Int): UpdateInfo? {
+        for (url in VERSION_URLS) {
+            fetch(url, currentVersionCode)?.let { return it }
+        }
+        return null
+    }
+
+    private fun fetch(url: String, currentVersionCode: Int): UpdateInfo? = try {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 5000
             readTimeout = 5000
             setRequestProperty("Accept", "application/json")
