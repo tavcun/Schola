@@ -196,9 +196,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')aboutModal.classList
 const logModal=document.getElementById('logModal');
 let logLoaded=false;
 function cdn(url){
-  // GitHub Release 下载 -> jsDelivr 加速（文件需小于 20MB）
+  // jsDelivr 只加速仓库里存的文件，不加速 Release 附件。
+  // 约定：APK 同时提交到仓库 apk/ 目录并打同名 tag，这里映射到那份文件走 CDN。
   const m=url.match(/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
-  return m?`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`:url;
+  return m?`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/apk/${m[4]}`:url;
 }
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function openLog(e){

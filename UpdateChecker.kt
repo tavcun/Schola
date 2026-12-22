@@ -8,9 +8,12 @@ import java.net.URL
  * Schola 更新检查：读 GitHub 仓库根目录的 version.json。
  *
  * 发新版流程：
- * 1. GitHub 建 Release，tag 写 v版本号（如 v1.3.0），上传 APK；
- * 2. 改仓库 version.json 的 versionCode / versionName / apkUrl / notes；
- * 3. App 下次检查即可发现更新。
+ * 1. 把 APK 提交到仓库 apk/ 目录（如 apk/Schola-1.3.0.apk），打 tag v1.3.0；
+ *    jsDelivr 只加速仓库文件、不加速 Release 附件，所以 APK 必须在仓库里有一份；
+ * 2. GitHub 建 Release（tag 同上）写更新说明，附件可传可不传；
+ * 3. 改仓库 version.json 的 versionCode / versionName / apkUrl / notes，
+ *    apkUrl 写 https://cdn.jsdelivr.net/gh/tavcun/Schola@v1.3.0/apk/Schola-1.3.0.apk；
+ * 4. App 下次检查即可发现更新。
  *
  * versionCode 规则：大版本*100 + 小版本*10 + 补丁，如 1.2.1 -> 121。
  * 必须和 APK 的 versionCode 保持一致、只增不减。
