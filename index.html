@@ -74,6 +74,14 @@ footer a{color:var(--muted)}
 .modal .privacy{text-align:left}
 .modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;
   border:2px dashed var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+
+.log-item{background:#fff;border:2px dashed var(--line);border-radius:18px;padding:18px;margin-bottom:14px;text-align:left}
+.log-item h3{font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.log-item .date{color:var(--faint);font-size:13px;font-weight:400}
+.log-item .body{color:var(--muted);line-height:1.8;font-size:15px;margin-top:8px;white-space:pre-wrap;word-break:break-word}
+.log-item a.dl{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;
+  padding:9px 20px;border-radius:999px;font-weight:900;font-size:14px;text-decoration:none}
+.log-empty{color:var(--muted);text-align:center;line-height:1.9;padding:12px 0}
 </style>
 </head>
 <body>
@@ -95,7 +103,7 @@ footer a{color:var(--muted)}
     <p>Schola 为韩师同学而做<br>课表 · 考试 · 成绩 · 空教室 · 宿舍水电</p>
     <div class="cta" id="download">
       <a class="btn btn-main" data-gh="latest" href="https://github.com/你的用户名/Schola/releases/latest">下载 Android 版</a>
-      <a class="btn btn-ghost" data-gh="releases" href="https://github.com/你的用户名/Schola/releases">历史版本</a>
+      <a class="btn btn-ghost" href="#" id="logBtn">更新日志</a>
     </div>
     <div class="ver" id="ver">最新版本 v1.2.1 · Android · 免费</div>
   </div>
@@ -144,7 +152,7 @@ footer a{color:var(--muted)}
   <footer>
     Schola · 为韩师同学而做<br>
     <a data-gh="repo" href="https://github.com/你的用户名/Schola" target="_blank" rel="noopener">GitHub 仓库</a>
-    · <a data-gh="releases" href="https://github.com/你的用户名/Schola/releases">更新日志</a>
+    · <a href="#" id="logBtn2">更新日志</a>
   </footer>
 </div>
 
@@ -166,6 +174,15 @@ footer a{color:var(--muted)}
     </div>
     </div>
 </div>
+
+<div class="modal-mask" id="logModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="更新日志">
+    <button class="modal-close" id="logClose" aria-label="关闭">✕</button>
+    <h2>更新日志</h2>
+    <p class="sub">每个版本改了什么，都贴在这里。</p>
+    <div id="logList"><div class="log-empty">正在加载…</div></div>
+  </div>
+</div>
 <script>
 
 const aboutModal=document.getElementById('aboutModal');
@@ -173,6 +190,37 @@ document.getElementById('aboutBtn').addEventListener('click',e=>{e.preventDefaul
 document.getElementById('aboutClose').addEventListener('click',()=>aboutModal.classList.remove('open'));
 aboutModal.addEventListener('click',e=>{if(e.target===aboutModal)aboutModal.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')aboutModal.classList.remove('open')});
+
+
+// 更新日志弹窗：从 GitHub Releases 拉内容映射进来，不跳转仓库
+const logModal=document.getElementById('logModal');
+let logLoaded=false;
+function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function openLog(e){
+  e.preventDefault(); logModal.classList.add('open');
+  if(logLoaded) return; logLoaded=true;
+  const gh=window.__gh||{user:'tavcun',repo:'Schola'};
+  const list=document.getElementById('logList');
+  fetch(`https://api.github.com/repos/${gh.user}/${gh.repo}/releases?per_page=20`)
+    .then(r=>r.ok?r.json():Promise.reject(r.status))
+    .then(rels=>{
+      if(!rels.length){list.innerHTML='<div class="log-empty">还没有发布版本，敬请期待。</div>';return;}
+      list.innerHTML=rels.map(rel=>{
+        const apk=(rel.assets||[]).find(a=>/\.apk$/i.test(a.name));
+        const date=(rel.published_at||'').slice(0,10);
+        const body=esc((rel.body||'').trim()||'这个版本没有写说明。');
+        return `<div class="log-item"><h3>${esc(rel.name||rel.tag_name)} <span class="date">${esc(rel.tag_name)} · ${date}</span></h3>`+
+          `<div class="body">${body}</div>`+
+          (apk?`<a class="dl" href="${apk.browser_download_url}">下载这个版本</a>`:'')+`</div>`;
+      }).join('');
+    })
+    .catch(()=>{logLoaded=false;list.innerHTML='<div class="log-empty">日志加载失败，检查一下网络再点开试试。</div>';});
+}
+document.getElementById('logBtn').addEventListener('click',openLog);
+document.getElementById('logBtn2').addEventListener('click',openLog);
+document.getElementById('logClose').addEventListener('click',()=>logModal.classList.remove('open'));
+logModal.addEventListener('click',e=>{if(e.target===logModal)logModal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')logModal.classList.remove('open')});
 
 // 自动识别仓库：挂到 GitHub Pages 后不用改任何占位。
 // username.github.io/仓库名/ -> 用户名=子域名，仓库=路径第一段；
@@ -187,6 +235,7 @@ const MANUAL = { user: "", repo: "" };
     const seg = location.pathname.split("/").filter(Boolean)[0];
     repo = repo || (seg && !/\.html?$/i.test(seg) ? seg : "Schola");
   }
+  window.__gh = { user: user || "tavcun", repo: repo || "Schola" };
   if (!user) return; // 识别不到就保留占位链接，不乱猜
   const base = `https://github.com/${user}/${repo}`;
   const map = { repo: base, releases: base + "/releases", latest: base + "/releases/latest" };
