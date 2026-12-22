@@ -82,6 +82,30 @@ footer a{color:var(--muted)}
 .log-item a.dl{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;
   padding:9px 20px;border-radius:999px;font-weight:900;font-size:14px;text-decoration:none}
 .log-empty{color:var(--muted);text-align:center;line-height:1.9;padding:12px 0}
+
+/* 移动端与电脑端适配 */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header{padding:16px 0;flex-wrap:wrap}
+  header nav{gap:14px}
+  header nav a{font-size:14px}
+  .hero{padding:36px 0 28px}
+  .hero img.icon{width:88px;height:88px}
+  .cta{flex-direction:column;align-items:stretch}
+  .btn{text-align:center;padding:15px 20px}
+  section{padding:36px 0 4px}
+  .grid,.steps{grid-template-columns:1fr}
+  .card:nth-child(odd),.card:nth-child(even),
+  .step:nth-child(odd),.step:nth-child(even){rotate:0deg}
+  .modal{padding:24px 18px;border-radius:20px}
+  .modal-mask{padding:12px}
+}
+@media (min-width:1024px){
+  .wrap{max-width:1080px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:72px 0 48px}
+}
 </style>
 </head>
 <body>
