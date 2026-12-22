@@ -275,7 +275,7 @@ document.addEventListener('click',e=>{
   if(!m) return;
   e.preventDefault();
   const official=`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}`;
-  const ghfast=`https://gh-proxy.com/${official}`;
+  const ghfast=`https://gh-proxy.com/https://github.com/${m[1]}/${m[2]}/raw/${m[3]}/${m[4]}`;
   const probe=url=>new Promise(res=>{
     const ctrl=new AbortController();
     const timer=setTimeout(()=>{ctrl.abort();res(false);},4000);

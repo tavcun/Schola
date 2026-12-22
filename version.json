@@ -5,7 +5,7 @@
   "notes": "课程和日程默认提前30分钟应用通知、考试保留考前60分钟与前一天提醒，切换学期从第1周打开且保留浏览周次，浏览其他学期可一键回到本学期。",
   "forceUpdate": false,
   "apkUrlFallback": [
-    "https://gh-proxy.com/https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.3.6.apk",
+    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.3.6/Schola-1.3.6.apk",
     "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.3.6.apk"
   ]
 }
