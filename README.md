@@ -9,8 +9,3 @@
 
 到 [Releases](https://github.com/tavcun/Schola/releases) 下载最新 APK。
 主页：https://tavcun.github.io/Schola/
-
-## 更新机制
-
-App 读取本仓库根目录 `version.json` 检查更新。
-发新版：建 Release（tag 如 `v1.3.0`）上传 APK，再改 `version.json`。
