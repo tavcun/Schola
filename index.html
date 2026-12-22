@@ -307,7 +307,7 @@ const MANUAL = { user: "", repo: "" };
       if (rel.tag_name) document.getElementById("ver").textContent =
         `最新版本 ${rel.tag_name} · Android · 免费`;
       const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name));
-      if (apk) document.querySelector('[data-gh="latest"]').href = cdn(apk.browser_download_url);
+      /* 下载按钮写死 CDN 链接，不再改写 */
     })
     .catch(() => {}); // 接口不通就用页面上写死的版本和链接
 })();
