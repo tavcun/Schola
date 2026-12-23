@@ -1,11 +1,11 @@
 {
-  "versionCode": 139,
-  "versionName": "1.3.9",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.3.9.apk",
-  "notes": "日历导出的提醒触发时间统一使用秒单位，分钟设置会换算为秒。",
+  "versionCode": 140,
+  "versionName": "1.4.0",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.4.0.apk",
+  "notes": "日历导出的课程和考试时间改为北京时间本地时间，不再按 UTC 换算。",
   "forceUpdate": false,
   "apkUrlFallback": [
-    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.3.9/Schola-1.3.9.apk",
-    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.3.9.apk"
+    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.4.0/Schola-1.4.0.apk",
+    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.4.0.apk"
   ]
 }
