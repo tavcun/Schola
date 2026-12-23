@@ -1,11 +1,11 @@
 {
-  "versionCode": 140,
-  "versionName": "1.4.0",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.4.0.apk",
-  "notes": "日历导出的课程和考试时间改为北京时间本地时间，不再按 UTC 换算。",
+  "versionCode": 141,
+  "versionName": "1.4.1",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.4.1.apk",
+  "notes": "日历导入文件明确声明 Asia/Shanghai 时区，避免课程和考试时间被按 UTC 解释。",
   "forceUpdate": false,
   "apkUrlFallback": [
-    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.4.0/Schola-1.4.0.apk",
-    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.4.0.apk"
+    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.4.1/Schola-1.4.1.apk",
+    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.4.1.apk"
   ]
 }
