@@ -1,11 +1,11 @@
 {
-  "versionCode": 137,
-  "versionName": "1.3.7",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.3.7.apk",
-  "notes": "课程和日程默认提前30分钟应用通知、考试保留考前60分钟与前一天提醒，切换学期从第1周打开且保留浏览周次，浏览其他学期可一键回到本学期。",
+  "versionCode": 138,
+  "versionName": "1.3.8",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/tavcun/Schola@main/apk/Schola-1.3.8.apk",
+  "notes": "修正水电概览「今日、昨日、本月」标题与数值对齐，学校账号验证成功后立即刷新登录状态并清除过期验证提示。",
   "forceUpdate": false,
   "apkUrlFallback": [
-    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.3.7/Schola-1.3.7.apk",
-    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.3.7.apk"
+    "https://gh-proxy.com/https://github.com/tavcun/Schola/releases/download/v1.3.8/Schola-1.3.8.apk",
+    "https://raw.githubusercontent.com/tavcun/Schola/main/apk/Schola-1.3.8.apk"
   ]
 }
